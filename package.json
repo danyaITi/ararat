@@ -1,0 +1,13 @@
+{
+  "name": "ararat",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/run.cjs",
+    "format": "prettier --write --print-width 105 --single-quote --no-semi public/app.js public/style.css public/sw.js tests/*.cjs server.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "prettier": "3.6.2"
+  }
+}

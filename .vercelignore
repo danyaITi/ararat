@@ -1,0 +1,14 @@
+node_modules/
+.git/
+.tts/
+.vercel/
+*.onnx*
+*.zip
+*.test.png
+tests/
+tools/
+server.cjs
+Ararat.cmd
+*.log
+artifacts/
+.local-backup/

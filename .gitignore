@@ -1,0 +1,12 @@
+node_modules/
+*.test.png
+.tts/
+*.onnx
+*.onnx.json
+
+.vercel/
+artifacts/
+*.zip
+*.log
+.env*
+.local-backup/
