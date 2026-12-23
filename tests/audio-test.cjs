@@ -79,7 +79,9 @@ const assert = require('node:assert/strict')
       await p.reload()
       await p.locator('.lesson').last().click()
       await play('dialog .sound')
-      assert(await p.evaluate(() => player.src.endsWith(packsForTest[q.set[0][0]])))
+      assert(
+        await p.evaluate(async () => player.src.endsWith((await loadPack(state.level))[q.set[0][0]])),
+      )
       await p.click('dialog .plain')
     }
     console.log('offline OK')
