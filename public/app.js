@@ -223,6 +223,7 @@ function list() {
       .toLowerCase()
       .replace(/[՛՜՞։!?.,́]/g, '')
       .replaceAll('ё', 'е')
+      .replace(/(^|\s)йес(?=\s|$)/gu, '$1ес')
   let term = normalize($('input').value.trim()),
     results = pool().filter((w) => normalize(w.join(' ')).includes(term))
   $('#list').innerHTML =
@@ -594,7 +595,7 @@ document.onclick = async (e) => {
       } else
         show(
           closeBtn +
-            '<h2>Установка</h2><p>В Chrome или Edge откройте меню браузера и выберите установку приложения. В Safari на iPhone выберите «Поделиться» → «На экран Домой».</p><p>Для установки нужен HTTPS или localhost.</p>',
+            '<h2>Установка</h2><p>В Chrome или Edge откройте меню браузера и выберите установку приложения. В Safari на iPhone выберите «Поделиться» → «На экран Домой».</p>',
         )
       break
     case 'close':

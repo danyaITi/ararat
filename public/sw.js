@@ -1,4 +1,4 @@
-const version = 'ararat-12'
+const version = 'ararat-13'
 self.oninstall = (e) =>
   e.waitUntil(
     caches

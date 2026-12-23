@@ -14,6 +14,7 @@
 }
 body {
   margin: 0;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   background: #faf9f7;
   color: #292738;
   font:
@@ -86,6 +87,7 @@ h2 {
   font-size: 24px;
 }
 header {
+  padding-top: env(safe-area-inset-top, 0px);
   background: white;
   border-bottom: 1px solid var(--line);
 }
@@ -676,6 +678,9 @@ dialog h2 {
   }
 }
 @media (max-width: 740px) {
+  body {
+    --nav-inset: max(22px, calc(env(safe-area-inset-bottom, 0px) + 6px));
+  }
   nav {
     position: fixed;
     bottom: 0;
@@ -685,7 +690,7 @@ dialog h2 {
     z-index: 4;
     justify-content: space-around;
     border-top: 1px solid var(--line);
-    padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+    padding: 6px env(safe-area-inset-right, 0px) var(--nav-inset) env(safe-area-inset-left, 0px);
   }
   nav button {
     flex-direction: column;
@@ -700,7 +705,7 @@ dialog h2 {
     width: 92%;
   }
   main {
-    padding: 18px 0 100px;
+    padding: 18px 0 calc(92px + var(--nav-inset));
   }
   .brand img {
     width: 34px;
